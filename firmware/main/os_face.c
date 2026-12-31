@@ -95,7 +95,7 @@ int os_face_gesture(int g, bool busy, double now) {
     os_out_t r; char ev[96]; int menu = NAV.page == OS_MENU; NAV.night = NIGHT;
     if (g == 4 && !menu) r = os_menu(&NAV, now);
     else if (g == 1 && menu) r = os_open(&NAV, NAV.sel, now);
-    else if (g == 1 && FACE >= ORB_FACE_CONTROLS && NAV.page != OS_DOCK) r = os_tap(&NAV, now);      // the show: one tap = home controls; one more there = dim, as everywhere
+    // orb-2026.12.30-7: one tap is not taken here, so it dims at once on every face (it used to open the home controls during the show)
     else if (g == 2) r = menu || FACE >= ORB_FACE_HUB ? os_double_tap(&OS, &NAV, now) : os_open(&NAV, LN_HUB, now);
     else return 0;
     apply(r, ev, sizeof ev); if (ev[0]) feed_send_event(ev);

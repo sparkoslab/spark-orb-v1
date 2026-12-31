@@ -1,5 +1,10 @@
 # Changelog
 
+## Firmware `orb-2026.12.30-7-oss1` (2026-12-30)
+- One tap now dims the orb at once on every face. While the show was on, the first tap opened the home controls and it took a second tap to dim.
+  No tap opens the home controls now; show them from the server with `POST /face/controls`. In the launcher, one tap still opens the selected page.
+- This public version compiles but has not been run on an orb yet.
+
 ## v1.1 (2026-12-30) - design checked, not yet printed
 
 **Base**
