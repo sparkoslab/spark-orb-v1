@@ -91,15 +91,10 @@ static void apply(os_out_t r, char *ev, size_t cap) {
 }
 
 int os_face_gesture(int g, bool busy, double now) {
-    if (busy || PRIVACY || NIGHT) return 0;
-    os_out_t r; char ev[96]; int menu = NAV.page == OS_MENU; NAV.night = NIGHT;
-    if (g == 4 && !menu) r = os_menu(&NAV, now);
-    else if (g == 1 && menu) r = os_open(&NAV, NAV.sel, now);
-    // orb-2026.12.30-7: one tap is not taken here, so it dims at once on every face (it used to open the home controls during the show)
-    else if (g == 2) r = menu || FACE >= ORB_FACE_HUB ? os_double_tap(&OS, &NAV, now) : os_open(&NAV, LN_HUB, now);
-    else return 0;
-    apply(r, ev, sizeof ev); if (ev[0]) feed_send_event(ev);
-    return 1;
+    // Taps never change the face: one firm tap can ring twice in the glass dome and count as 2. Every tap goes on to
+    // orb_tap_sleep_step (dim / wake, night light). Return 1 here to give a gesture a job of its own.
+    (void)g; (void)busy; (void)now;
+    return 0;
 }
 
 void os_face_tap_toast(int n, bool woke, bool alarm, double now) {

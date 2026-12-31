@@ -31,6 +31,8 @@ void bridge_send_peer(void);
 #include "orb_render.h"
 #include "nx_jpeg.h"
 #include "esp_attr.h"
+#include "esp_system.h"
+#include "feed_drops.h"
 #include "esp_netif_sntp.h"
 
 static const char *TAG = "feed";
@@ -38,6 +40,9 @@ static esp_websocket_client_handle_t ws;
 static char *rx; static int rx_len;
 static int64_t last_ok_us; static double last_seq = -1, last_ts = 0; static bool clock_synced, ota_busy;
 volatile double VOICE_T;
+static feed_drops_t drops; static bool drops_held;         // six lost feed sessions in 90 s = restart (feed_drops.h)
+#define DROPS_BOOT 0x44524F50u
+RTC_NOINIT_ATTR static uint32_t drops_boot;                // == DROPS_BOOT -> this boot was made by that watchdog (survives a restart, not a power cut)
 static uint16_t *art_buf[2], *alert_buf; static int art_i;
 static double alert_until;
 static char pending_ota_url[160], pending_ota_sha[65]; static int pending_ota_size;
@@ -265,7 +270,14 @@ static void handle(const char *json) {
 
 static void ws_evt(void *arg, esp_event_base_t b, int32_t id, void *d) {
     esp_websocket_event_data_t *e = d;
+    if (id == WEBSOCKET_EVENT_DISCONNECTED || id == WEBSOCKET_EVENT_CLOSED || id == WEBSOCKET_EVENT_FINISH) {     // FINISH: feed_tick stopped a silent socket
+        if (feed_drops_ended(&drops, esp_timer_get_time(), ota_busy, drops_held)) {
+            ESP_LOGE(TAG, "rapid ws drops (6 in 90s): rebooting Wi-Fi stack"); drops_boot = DROPS_BOOT; vTaskDelay(pdMS_TO_TICKS(200)); esp_restart();
+        }
+        return;
+    }
     if (id == WEBSOCKET_EVENT_CONNECTED) {
+        feed_drops_connected(&drops);
         last_seq = -1; ESP_LOGI(TAG, "feed connected");
         char ev[160]; snprintf(ev, sizeof ev, "\"t\":\"status\",\"ver\":\"%s\",\"room\":\"%s\",\"wi\":%d,\"hub\":\"%s\"", esp_app_get_description()->version, CFG.room, CFG.wi, CFG.hub);
         feed_send_event(ev);
@@ -377,6 +389,7 @@ static void feed_tick(void *a) {
 static void *js_alloc(size_t n) { return heap_caps_malloc(n, MALLOC_CAP_SPIRAM); }
 void feed_start(void) {
     cJSON_InitHooks(&(cJSON_Hooks){.malloc_fn = js_alloc, .free_fn = heap_caps_free});   // a parsed message is dozens of small blocks; they took internal RAM
+    drops_held = esp_reset_reason() == ESP_RST_SW && drops_boot == DROPS_BOOT; drops_boot = 0;
     rx = heap_caps_malloc(RX_CAP, MALLOC_CAP_SPIRAM);
     for (int i = 0; i < 2; i++) art_buf[i] = heap_caps_malloc(200 * 200 * 2, MALLOC_CAP_SPIRAM);
     alert_buf = heap_caps_malloc(200 * 200 * 2, MALLOC_CAP_SPIRAM);

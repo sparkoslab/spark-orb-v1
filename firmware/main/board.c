@@ -74,7 +74,7 @@ esp_err_t board_init(void) {
 // the feed's threshold (TAP_THRESH, damped through dome + pad), and at most one gesture per COOLDOWN_MS
 #define STILL_MS 3000
 #define STILL_DEG 25.f        // was 0.5 deg; the mounted orb rocks 4-13 deg on its pad when tapped
-#define COOLDOWN_MS 1500
+#define COOLDOWN_MS 2200      // a firm tap rings on in the glass; at 1.5 s the bounce could wake what the tap had just dimmed
 volatile bool TAPS_ON = false;
 volatile int FAKE_TAP = 0;
 volatile float TAP_THRESH = 0.22f;
@@ -124,7 +124,7 @@ void taps_task(void *arg) {
         double now = orb_now();
         // sleep dim: 1 tap (or 4) dims; while dim any gesture only wakes (orb_tap_sleep_step in orb_taps.h).
         bool woke, sl = SLEEP, busy = UI.mode == ORB_MODE_VOICE || UI.mode == ORB_MODE_SUNRISE, alarm = UI.mode == ORB_MODE_SUNRISE;
-        // awake and nothing talking or ringing: 2 taps = next face, 4 taps = the launcher (in it: 2 = next, 1 = open)
+        // taps never change the face: os_face_gesture takes none of them
         xSemaphoreTake(UI_LOCK, portMAX_DELAY); int taken = !sl && os_face_gesture(g, busy, now); xSemaphoreGive(UI_LOCK);
         if (taken) {
             char ev[96]; snprintf(ev, sizeof ev, "\"t\":\"tap\",\"n\":0,\"woke\":0,\"g\":%d,\"face\":%d", g, FACE); feed_send_event(ev); display_poke();

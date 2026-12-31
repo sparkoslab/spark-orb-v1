@@ -40,10 +40,10 @@ cameras, printer and alarm lines need the server. Without it, Time and Dashboard
 
 | Taps on the glass | |
 |---|---|
-| 1 | dim, on every face. Dimmed: any tap wakes it |
-| 2 | next face |
+| 1 (2 and 4 do the same) | dim, on every face. Dimmed: any tap wakes it |
 | 3 | night light |
-| 4 | launcher (there: 2 = next, 1 = open) |
+
+Taps never change the face. Pick one from the server: `POST /face/<name>`.
 
 ## Parts
 
@@ -176,7 +176,7 @@ python cad/verify/verify_orb_assembly.py cad/src/out_v1_1 cad/vendor/ESP32-S3-To
 | Folder | |
 |---|---|
 | `cad/` | `stl/`, `3mf/`, `step/`, the CadQuery scripts (`src/`) and the fit checks (`verify/`) |
-| `firmware/` | the orb: ESP32-S3, ESP-IDF 5.4.2, version `orb-2026.12.30-7-oss1` |
+| `firmware/` | the orb: ESP32-S3, ESP-IDF 5.4.2, version `orb-2026.12.30-9-oss1` |
 | `firmware-bridge/` | the Bluetooth bridge: QT Py ESP32 Pico |
 | `server/` | the example server and the message list |
 | `images/`, `media/` | pictures and clips |

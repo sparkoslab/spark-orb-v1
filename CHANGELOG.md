@@ -1,5 +1,15 @@
 # Changelog
 
+## Firmware `orb-2026.12.30-9-oss1` (2026-12-30)
+- New: the orb heals itself when its hub connection keeps dropping. Six lost connections inside 90 seconds and it restarts. A stalled download could
+  leave the radio passing small messages and losing big ones; the old 3-minute watchdog missed that, because the orb kept getting its small "hello".
+  A single reconnect never restarts it, a hub that is switched off doesn't count, and it never cuts off an update. After such a restart it waits 10 minutes before another.
+  The rule is in `firmware/main/feed_drops.h`; its desktop check is `firmware/test/feed_drops_test.c`.
+- Taps no longer change the face. A firm tap can ring twice in the glass and count as two. 1, 2 or 4 taps dim, 3 is the night light.
+  The launcher can't be opened by tapping now; pick a face from the server with `POST /face/<name>`.
+- The pause between two gestures is 2.2 seconds (was 1.5), so a bounce can't wake what the tap just dimmed.
+- This public version compiles but has not been run on an orb yet.
+
 ## Firmware `orb-2026.12.30-7-oss1` (2026-12-30)
 - One tap now dims the orb at once on every face. While the show was on, the first tap opened the home controls and it took a second tap to dim.
   No tap opens the home controls now; show them from the server with `POST /face/controls`. In the launcher, one tap still opens the selected page.
