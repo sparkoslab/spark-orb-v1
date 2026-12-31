@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+if(NOT EXISTS ${CMAKE_CURRENT_LIST_DIR}/include/config.h)
+    message(FATAL_ERROR "Copy include/config.example.h to include/config.h and fill it in first.")
+endif()
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+project(spark_orb)

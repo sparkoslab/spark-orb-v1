@@ -1,0 +1,165 @@
+{
+ "label": "v1.1",
+ "base": "orb_base_v1_1.step",
+ "board": "ESP32-S3-Touch-AMOLED-1_75.stp",
+ "board_standoffs_world_xy": [
+  [
+   -20.5,
+   0.0
+  ],
+  [
+   14.7,
+   -13.75
+  ],
+  [
+   14.7,
+   13.75
+  ]
+ ],
+ "board_usb": {
+  "world_x": 0.02,
+  "mouth_world_y": -23.794,
+  "width": 9.58,
+  "axis_world_z": 17.35
+ },
+ "step_vs_drawing_mm": [
+  0.0,
+  0.0,
+  0.0,
+  0.006
+ ],
+ "base_m2_clearance_holes_xy_z0_z1": [
+  [
+   -20.5,
+   0.0,
+   6.96,
+   15.02
+  ],
+  [
+   14.7,
+   -13.75,
+   6.96,
+   15.02
+  ],
+  [
+   14.7,
+   13.75,
+   6.96,
+   15.02
+  ]
+ ],
+ "hole_center_error_mm": [
+  {
+   "standoff": [
+    -20.5,
+    0.0
+   ],
+   "nearest_hole": [
+    -20.5,
+    0.0
+   ],
+   "error_mm": 0.0
+  },
+  {
+   "standoff": [
+    14.7,
+    -13.75
+   ],
+   "nearest_hole": [
+    14.7,
+    -13.75
+   ],
+   "error_mm": 0.0
+  },
+  {
+   "standoff": [
+    14.7,
+    13.75
+   ],
+   "nearest_hole": [
+    14.7,
+    13.75
+   ],
+   "error_mm": 0.0
+  }
+ ],
+ "holes_aligned": 3,
+ "stray_m2_holes_not_under_a_standoff": [],
+ "boss_seats": [
+  {
+   "standoff": [
+    14.7,
+    13.75
+   ],
+   "support_under_standoff_pct": 100.0,
+   "base_material_inside_standoff_mm3": 0.0,
+   "base_x_standoff_mm3": 0.0
+  },
+  {
+   "standoff": [
+    -20.5,
+    0.0
+   ],
+   "support_under_standoff_pct": 100.0,
+   "base_material_inside_standoff_mm3": 0.0,
+   "base_x_standoff_mm3": 0.0
+  },
+  {
+   "standoff": [
+    14.7,
+    -13.75
+   ],
+   "support_under_standoff_pct": 100.0,
+   "base_material_inside_standoff_mm3": 0.0,
+   "base_x_standoff_mm3": 0.0
+  }
+ ],
+ "standoff_bottom_world_z": [
+  15.02,
+  15.02,
+  15.02
+ ],
+ "hole_top_z": [
+  {
+   "hole": [
+    -20.5,
+    0.0
+   ],
+   "hole_top_z": 15.02
+  },
+  {
+   "hole": [
+    14.7,
+    -13.75
+   ],
+   "hole_top_z": 15.02
+  },
+  {
+   "hole": [
+    14.7,
+    13.75
+   ],
+   "hole_top_z": 15.02
+  }
+ ],
+ "base_mesh": {
+  "watertight": true,
+  "volume_cm3": 31.84,
+  "bbox_mm": [
+   61.98,
+   61.64,
+   25.82
+  ]
+ },
+ "usb_opening_section": {
+  "center_world_x": 0.0,
+  "center_world_z": 17.35,
+  "w": 3.56,
+  "h": 9.34
+ },
+ "usb_centering_error_mm": {
+  "x": 0.02,
+  "z": 0.0
+ },
+ "PASS": true
+}

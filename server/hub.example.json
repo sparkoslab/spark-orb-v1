@@ -1,0 +1,18 @@
+{
+  "port": 9341,
+  "timezone": "UTC0",
+  "push_key": "",
+  "orbs": {
+    "orb1": {"key": "", "room": "office"}
+  },
+  "home_assistant": {
+    "url": "",
+    "token": "",
+    "weather": "weather.home",
+    "lights": ["light.desk", "light.kitchen"],
+    "ac": ["climate.living_room"],
+    "cameras": ["camera.front_door"],
+    "doors": ["binary_sensor.front_door"],
+    "media_player": "media_player.living_room"
+  }
+}

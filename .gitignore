@@ -1,0 +1,15 @@
+# your own settings and keys: never commit these
+config.h
+hub.json
+server/art/
+
+# build output
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+cad/src/out_*/
+cad/vendor/*.stp
+__pycache__/
+*.pyc
+.DS_Store
