@@ -3,7 +3,7 @@
 **Local Private Glass Orb — Replace Siri & Alexa on Your Own Network**
 
 A 60 mm (2.36 in) glass dome over a round 1.75 in AMOLED touch screen, in a printed stand. It shows space, the sky, the time and your
-home. No account, no cloud, no monthly fee. This repo has the printable parts, the parts list, the build guide, the firmware and a small
+home. No account and no monthly fee. On its own it contacts one internet address, a time server, and you can change that. This repo has the printable parts, the parts list, the build guide, the firmware and a small
 example server.
 
 | Real orb, v1.0 build | | |
