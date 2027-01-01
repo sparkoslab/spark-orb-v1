@@ -157,6 +157,7 @@ def house(ha, st):
 
 
 def main():
+    if not CONF_FILE.exists(): sys.exit("There is no %s yet. Make one with: cp hub.example.json %s, then fill it in" % (CONF_FILE.name, CONF_FILE.name))
     conf = json.loads(CONF_FILE.read_text())
     if len(conf.get("push_key", "")) < 32: sys.exit("push_key in %s is missing: python3 orb_hub.py --new-key" % CONF_FILE.name)
     for oid, o in conf["orbs"].items():
