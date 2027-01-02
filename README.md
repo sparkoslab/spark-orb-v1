@@ -1,5 +1,7 @@
 # Spark Orb V1
 
+[![License: free for personal use](https://img.shields.io/badge/license-PolyForm_Noncommercial_1.0.0-blue)](LICENSE) [![Commercial use: paid license](https://img.shields.io/badge/commercial_use-paid_license-orange)](COMMERCIAL_LICENSE.md)
+
 **Local Private Glass Orb — Replace Siri & Alexa on Your Own Network**
 
 A 60 mm (2.36 in) glass dome over a round 1.75 in AMOLED touch screen, in a printed stand. It shows space, the sky, the time and your
@@ -189,4 +191,8 @@ Spark Watch V2: a round 1.43 inch watch that snaps onto a magnetic orb dock. Des
 
 ## License
 
-MIT, Copyright 2026 Spark OS Lab. Other people's work keeps its own license, most notably the star table (CC BY-SA 4.0): see [THIRD_PARTY.md](THIRD_PARTY.md).
+**Free for personal use**: your home, your home lab, learning and hobby projects, under the [PolyForm Noncommercial License 1.0.0](LICENSE). **If you use the code and the models to make money, you need a paid license**: [what counts, and how to get one](COMMERCIAL_LICENSE.md).
+
+Everything up to commit [`74a3db7`](https://github.com/sparkoslab/spark-orb-v1/tree/74a3db7) came out under MIT, and those copies stay MIT.
+
+Other people's work keeps its own license, most notably the star table (CC BY-SA 4.0): see [THIRD_PARTY.md](THIRD_PARTY.md).

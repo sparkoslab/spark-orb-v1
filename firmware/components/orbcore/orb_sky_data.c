@@ -1,4 +1,4 @@
-// Star and constellation table from HYG v4.1 + Stellarium modern_iau. This one file is CC BY-SA 4.0, not MIT: see THIRD_PARTY.md. Generated, do not edit.
+// Star and constellation table from HYG v4.1 + Stellarium modern_iau. This one file is CC BY-SA 4.0, not under this repo's LICENSE: see THIRD_PARTY.md. Generated, do not edit.
 #include "orb_sky.h"
 const int ORB_SKY_NSTARS = 25791, ORB_SKY_NSEGS = 842, ORB_SKY_NCONS = 88;
 const orb_star_t ORB_SKY_STARS[] = {

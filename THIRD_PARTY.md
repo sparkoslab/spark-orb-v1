@@ -1,8 +1,8 @@
 # Other people's work in this repo
 
-Everything here is MIT (see `LICENSE`) **except** the items below, which keep their own terms.
+Everything here is ours and free for personal use (see `LICENSE` and `COMMERCIAL_LICENSE.md`) **except** the items below, which keep their own terms.
 
-## Not MIT: the star table
+## The star table
 
 `firmware/components/orbcore/orb_sky_data.c` is adapted from two sources and is itself licensed **CC BY-SA 4.0**
 (https://creativecommons.org/licenses/by-sa/4.0/). If you change and share that file, share it under the same license and keep these credits:
